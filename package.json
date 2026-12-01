@@ -1,0 +1,20 @@
+{
+  "name": "quote-generator-with-history",
+  "version": "1.0.0",
+  "description": "Task 4: Full-stack Quote Generator with SQLite history and primary/fallback external API integration.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "quote-generator",
+    "express",
+    "sqlite",
+    "better-sqlite3"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^12.0.0",
+    "express": "^4.21.2"
+  }
+}

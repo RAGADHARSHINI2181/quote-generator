@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator with History</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">Daily Inspiration</p>
+      <h1>Quote Generator</h1>
+      <p class="subtitle">
+        Fetches quotes from live APIs with automatic fallback and saves every quote to SQLite.
+      </p>
+    </header>
+
+    <section class="quote-card" aria-labelledby="quote-section-title">
+      <h2 id="quote-section-title" class="sr-only">Current Quote</h2>
+
+      <div class="quote-meta" id="quote-meta" hidden>
+        <span class="source-badge" id="quote-source"></span>
+        <time class="quote-time" id="quote-time"></time>
+      </div>
+
+      <div id="quote-loading" class="state-box loading-box" hidden aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Fetching a fresh quote...</span>
+      </div>
+
+      <div id="quote-error" class="state-box error-box" role="alert" hidden>
+        <p class="error-title">Couldn't load a new quote</p>
+        <p class="error-message" id="quote-error-message"></p>
+      </div>
+
+      <div id="quote-empty" class="state-box empty-quote-box">
+        <p>Click <strong>New Quote</strong> below to fetch your first quote.</p>
+      </div>
+
+      <figure id="quote-display" class="quote-figure" hidden>
+        <blockquote id="quote-text" class="quote-text"></blockquote>
+        <figcaption id="quote-author" class="quote-author"></figcaption>
+      </figure>
+
+      <div class="quote-actions">
+        <button type="button" id="new-quote-btn" class="btn btn-primary">
+          New Quote
+        </button>
+        <button type="button" id="copy-quote-btn" class="btn btn-secondary" disabled>
+          Copy quote
+        </button>
+      </div>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="history-header">
+        <div class="history-title-group">
+          <h2 id="history-heading">History</h2>
+          <span id="history-count" class="count-pill">0 saved</span>
+        </div>
+        <button type="button" id="clear-history-btn" class="btn btn-danger-outline" disabled>
+          Clear History
+        </button>
+      </div>
+
+      <div id="history-error" class="state-box error-box" role="alert" hidden>
+        <p class="error-message" id="history-error-message"></p>
+      </div>
+
+      <p id="history-empty" class="history-empty">
+        No quotes in history yet. Every quote you fetch will appear here.
+      </p>
+
+      <ul id="history-list" class="history-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
